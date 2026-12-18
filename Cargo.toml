@@ -1,0 +1,10 @@
+[workspace]
+members = ["src-tauri", "src-tauri/engine"]
+default-members = ["src-tauri"]
+resolver = "2"
+
+# Smaller main program: link-time optimisation across crates. Symbols are kept outside the
+# installer (MSVC writes a .pdb; the GNU test build keeps an unstripped copy in dist/symbols).
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,200 @@
+{
+ "label": "0.8.0",
+ "engine": "Playwright Chromium (Linux), not WebView2",
+ "phases": [
+  {
+   "phase": "classic-music-off",
+   "seconds": 15,
+   "uss_mb_end": 205.5,
+   "uss_mb_max": 206.0,
+   "rss_mb_end": 588.9,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 12.9,
+   "music": {
+    "wanted": false,
+    "playing": false,
+    "decks": 0,
+    "buffers": 7,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 4.2,
+   "decoded_count": 7
+  },
+  {
+   "phase": "classic-music-on",
+   "seconds": 30,
+   "uss_mb_end": 240.6,
+   "uss_mb_max": 241.1,
+   "rss_mb_end": 625.1,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 13.9,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 9,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 34.6,
+   "decoded_count": 9
+  },
+  {
+   "phase": "survival-music-off",
+   "seconds": 15,
+   "uss_mb_end": 234.6,
+   "uss_mb_max": 241.4,
+   "rss_mb_end": 618.5,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 7.6,
+   "music": {
+    "wanted": false,
+    "playing": false,
+    "decks": 0,
+    "buffers": 2,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 38.0,
+   "decoded_count": 11
+  },
+  {
+   "phase": "survival-music-on",
+   "seconds": 30,
+   "uss_mb_end": 328.6,
+   "uss_mb_max": 330.6,
+   "rss_mb_end": 711.9,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 8.9,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 3,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 119.1,
+   "decoded_count": 12
+  },
+  {
+   "phase": "survival-music-600s",
+   "seconds": 600,
+   "uss_mb_end": 229.9,
+   "uss_mb_max": 328.8,
+   "rss_mb_end": 706.4,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 8.0,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 3,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 119.1,
+   "decoded_count": 12,
+   "uss_mb_per_minute": [
+    328.6,
+    328.1,
+    328.2,
+    328.5,
+    328.7,
+    321.0,
+    321.1,
+    321.3,
+    321.6,
+    321.9
+   ]
+  },
+  {
+   "phase": "after-20-theme-switches",
+   "seconds": 20,
+   "uss_mb_end": 1413.3,
+   "uss_mb_max": 1432.9,
+   "rss_mb_end": 1892.2,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 7.8,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 3,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 1298.3,
+   "decoded_count": 82,
+   "theme": "survival"
+  },
+  {
+   "phase": "after-30-music-toggles",
+   "seconds": 20,
+   "uss_mb_end": 3885.9,
+   "uss_mb_max": 3890.0,
+   "rss_mb_end": 4366.8,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 7.8,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 3,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 3732.7,
+   "decoded_count": 112
+  },
+  {
+   "phase": "after-50-voice-lines",
+   "seconds": 20,
+   "uss_mb_end": 3994.7,
+   "uss_mb_max": 3995.5,
+   "rss_mb_end": 4380.0,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 8.7,
+   "music": {
+    "wanted": true,
+    "playing": true,
+    "decks": 1,
+    "buffers": 4,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 3743.0,
+   "decoded_count": 162
+  },
+  {
+   "phase": "music-off-at-end",
+   "seconds": 20,
+   "uss_mb_end": 3995.0,
+   "uss_mb_max": 3995.3,
+   "rss_mb_end": 4379.5,
+   "processes": 7,
+   "cpu_pct_one_core_avg": 8.6,
+   "music": {
+    "wanted": false,
+    "playing": false,
+    "decks": 0,
+    "buffers": 3,
+    "blobs": null,
+    "blobBytes": null
+   },
+   "memory": null,
+   "decoded_total_mb": 3743.0,
+   "decoded_count": 162
+  }
+ ],
+ "errors": []
+}

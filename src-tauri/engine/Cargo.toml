@@ -1,0 +1,21 @@
+[package]
+name = "little-alexey-engine"
+version = "0.9.0"
+edition = "2021"
+
+[features]
+# The TEST build: scenario switches for the component sources (see net.rs, components.rs).
+test-build = []
+
+[dependencies]
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots", "system-proxy", "socks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+url = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_Storage_FileSystem", "Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_System_Registry"] }

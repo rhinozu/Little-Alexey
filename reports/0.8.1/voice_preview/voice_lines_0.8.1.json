@@ -1,0 +1,143 @@
+{
+ "source": "All Player Character Voicelines Project Zomboid Build 42 [ru2twFa7XNQ].mp3 — 0:00–13:59.68 (Bob)",
+ "target_lufs": -17.5,
+ "ceiling_dbtp": -1.0,
+ "lines": [
+  {
+   "file": "bob-line-01.ogg",
+   "text": "Hey!",
+   "ru": "Эй!",
+   "kind": "окрик (Shouting)",
+   "source_seconds": [
+    2.93,
+    3.64
+   ],
+   "duration": 0.71,
+   "lufs_before": -22.6,
+   "gain_db": 5.1,
+   "peak_limited": false,
+   "lufs_after": -17.7,
+   "true_peak_dbtp": -5.0,
+   "recognised": "base: Hey · small: Hey!"
+  },
+  {
+   "file": "bob-line-02.ogg",
+   "text": "Huh?",
+   "ru": "А?",
+   "kind": "удивлённый вопрос",
+   "source_seconds": [
+    343.01,
+    343.49
+   ],
+   "duration": 0.48,
+   "lufs_before": -26.1,
+   "gain_db": 8.2,
+   "peak_limited": true,
+   "lufs_after": -18.0,
+   "true_peak_dbtp": -1.1,
+   "recognised": "base: Huh · small: Huh?"
+  },
+  {
+   "file": "bob-line-03.ogg",
+   "text": "What?",
+   "ru": "Что?",
+   "kind": "вопрос",
+   "source_seconds": [
+    315.61,
+    316.18
+   ],
+   "duration": 0.57,
+   "lufs_before": -22.3,
+   "gain_db": 4.8,
+   "peak_limited": false,
+   "lufs_after": -17.5,
+   "true_peak_dbtp": -1.5,
+   "recognised": "base: what · small: What?"
+  },
+  {
+   "file": "bob-line-04.ogg",
+   "text": "Hmm.",
+   "ru": "Хм.",
+   "kind": "раздумье",
+   "source_seconds": [
+    814.16,
+    814.69
+   ],
+   "duration": 0.53,
+   "lufs_before": -35.2,
+   "gain_db": 17.7,
+   "peak_limited": false,
+   "lufs_after": -17.5,
+   "true_peak_dbtp": -4.5,
+   "recognised": "base: h · small: hmm (тихая реплика, вторая модель распознала частично)"
+  },
+  {
+   "file": "bob-line-05.ogg",
+   "text": "Come on!",
+   "ru": "Давай!",
+   "kind": "призыв",
+   "source_seconds": [
+    18.71,
+    19.22
+   ],
+   "duration": 0.51,
+   "lufs_before": -32.8,
+   "gain_db": 14.2,
+   "peak_limited": true,
+   "lufs_after": -18.6,
+   "true_peak_dbtp": -1.1,
+   "recognised": "base: Come on. · small: Come on!"
+  },
+  {
+   "file": "bob-line-06.ogg",
+   "text": "Uh-oh.",
+   "ru": "Ой-ой.",
+   "kind": "«кажется, беда»",
+   "source_seconds": [
+    339.31,
+    340.02
+   ],
+   "duration": 0.71,
+   "lufs_before": -24.8,
+   "gain_db": 7.3,
+   "peak_limited": false,
+   "lufs_after": -17.6,
+   "true_peak_dbtp": -2.3,
+   "recognised": "base: uh oh · small: Uh-oh."
+  },
+  {
+   "file": "bob-line-07.ogg",
+   "text": "Psst!",
+   "ru": "Пс-с!",
+   "kind": "шёпот (Psst)",
+   "source_seconds": [
+    12.71,
+    13.21
+   ],
+   "duration": 0.5,
+   "lufs_before": -25.1,
+   "gain_db": 7.6,
+   "peak_limited": false,
+   "lufs_after": -17.7,
+   "true_peak_dbtp": -5.2,
+   "recognised": "base: (шум) · small: Psst. — шёпот без голоса, base его не распознаёт"
+  },
+  {
+   "file": "bob-line-08.ogg",
+   "text": "Who's there?",
+   "ru": "Кто там?",
+   "kind": "вопрос в темноту",
+   "source_seconds": [
+    834.14,
+    834.87
+   ],
+   "duration": 0.73,
+   "lufs_before": -25.4,
+   "gain_db": 7.9,
+   "peak_limited": false,
+   "lufs_after": -17.6,
+   "true_peak_dbtp": -1.8,
+   "recognised": "base: who · small: Who's there? (фраза целиком — только у small)"
+  }
+ ]
+}

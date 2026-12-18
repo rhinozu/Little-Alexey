@@ -1,0 +1,40 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Prepare Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup target add x86_64-pc-windows-msvc
+      - name: Test Rust engine
+        run: cargo test --locked -p little-alexey-engine
+      - name: Prepare Windows tools
+        shell: pwsh
+        run: ./scripts/prepare-windows-tools.ps1
+      - name: Build Windows installer
+        run: npx --yes @tauri-apps/cli@2.13.1 build --ci --target x86_64-pc-windows-msvc -- --locked
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Little-Alexey-Windows-x64
+          path: target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          if-no-files-found: error

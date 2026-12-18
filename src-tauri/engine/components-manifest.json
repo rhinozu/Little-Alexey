@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "app": "Little Alexey",
+  "app_version": "0.6.0",
+  "note": "Доверенная копия этого файла встроена в приложение (src-tauri/engine/components-manifest.json, проверяется тестами против закреплённых значений). Копия в бакете — только для людей: приложение её не скачивает и ей не доверяет.",
+  "reserve_base": "https://storage.yandexcloud.net/little-alexey-components/components/v1",
+  "components": [
+    {
+      "key": "yt-dlp",
+      "name": "yt-dlp",
+      "version": "2026.12.12",
+      "tag": "2026.12.12",
+      "asset": "yt-dlp.exe",
+      "size": 23676803,
+      "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6",
+      "official": [
+        "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
+      ],
+      "checksum_source": "SHA2-256SUMS официального выпуска yt-dlp 2026.12.12",
+      "license": "Unlicense; встроенные библиотеки — THIRD_PARTY_LICENSES.txt",
+      "licenses": [
+        "LICENSE.txt",
+        "THIRD_PARTY_LICENSES.txt"
+      ],
+      "reserve": "https://storage.yandexcloud.net/little-alexey-components/components/v1/yt-dlp/2026.12.12/yt-dlp.exe"
+    },
+    {
+      "key": "ffmpeg",
+      "name": "FFmpeg + FFprobe (LGPL, shared)",
+      "version": "n9.1-36-g6a99270c64-20261215",
+      "tag": "autobuild-2026-12-15-12-47",
+      "asset": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1.zip",
+      "size": 82625906,
+      "sha256": "4a4ab99b0c347f704b1fbe8da31b162f58c336dfd19e4b1a496f63496cad70a0",
+      "official": [
+        "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-15-12-47/ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1.zip"
+      ],
+      "checksum_source": "checksums.sha256 официального выпуска FFmpeg-Builds autobuild-2026-12-15-12-47",
+      "license": "LGPL-3.0-or-later",
+      "licenses": [
+        "LICENSE.txt",
+        "SOURCE.txt",
+        "ffmpeg-n9.1-36-g6a99270c64-source.tar.xz",
+        "FFmpeg-Builds-autobuild-2026-12-15-12-47-scripts.tar.xz"
+      ],
+      "reserve": null,
+      "reserve_note": "No reserve copy for now: FFmpeg is downloaded only from its official release page."
+    },
+    {
+      "key": "deno",
+      "name": "Deno",
+      "version": "2.9.9",
+      "tag": "v2.9.9",
+      "asset": "deno-x86_64-pc-windows-msvc.zip",
+      "size": 44360302,
+      "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
+      "official": [
+        "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip",
+        "https://dl.deno.land/release/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
+      ],
+      "checksum_source": "deno-x86_64-pc-windows-msvc.zip.sha256sum официального выпуска Deno v2.9.9",
+      "license": "MIT",
+      "licenses": [
+        "LICENSE.md"
+      ],
+      "reserve": "https://storage.yandexcloud.net/little-alexey-components/components/v1/deno/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
+    },
+    {
+      "key": "whisper",
+      "name": "whisper.cpp",
+      "version": "b5907",
+      "tag": "b5907",
+      "asset": "whisper-bin-x64.zip",
+      "size": 9168428,
+      "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+      "official": [
+        "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip"
+      ],
+      "checksum_source": "официального списка сумм нет; совпадает с повторной загрузкой с GitHub 16.12.2026 и с проверенной копией 0.5.0",
+      "license": "MIT",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "reserve": "https://storage.yandexcloud.net/little-alexey-components/components/v1/whisper/b5907/whisper-bin-x64.zip"
+    },
+    {
+      "key": "whisper-model",
+      "name": "Модель Whisper ggml-base",
+      "version": "ggml-base",
+      "tag": "ggml-base",
+      "asset": "ggml-base.bin",
+      "size": 147951465,
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "official": [
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin"
+      ],
+      "checksum_source": "SHA-256 из Git LFS репозитория ggerganov/whisper.cpp на Hugging Face (закреплён в приложении)",
+      "license": "MIT (OpenAI Whisper; конвертация ggml — whisper.cpp)",
+      "licenses": [
+        "LICENSE-OpenAI-Whisper.txt",
+        "LICENSE-whisper.cpp.txt"
+      ],
+      "reserve": "https://storage.yandexcloud.net/little-alexey-components/components/v1/whisper-model/ggml-base/ggml-base.bin"
+    }
+  ]
+}

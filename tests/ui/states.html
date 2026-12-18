@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Состояния контролов</title>
+<style>
+  body { margin: 0; padding: 14px 18px; background: #0b0b0c url(assets/ui/backgrounds/rock.png) 0 0 / 512px repeat; color: #f1ede4; font: 12px "Segoe UI", Arial, sans-serif; }
+  h2 { color: #ffd100; font-size: 13px; margin: 14px 0 6px; text-shadow: 1px 1px 0 #000; font-weight: 600; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cell small { color: #a8a194; }
+  .btn { height: 26px; display: inline-flex; align-items: center; justify-content: center; color: #ffd100; text-shadow: 1px 1px 0 #000; border-style: solid; box-sizing: border-box; }
+  .b-up { border-image: url(assets/ui/controls/button-up.png) 0 12 fill / 0 12px stretch; }
+  .b-hi { border-image: url(assets/ui/controls/button-highlight.png) 0 12 fill / 0 12px stretch; }
+  .b-down { border-image: url(assets/ui/controls/button-down.png) 0 12 fill / 0 12px stretch; }
+  .b-dis { border-image: url(assets/ui/controls/button-disabled.png) 0 12 fill / 0 12px stretch; color: #808080; }
+  .d-up { border-image: url(assets/ui/controls/dialog-button-up.png) 0 16 fill / 0 16px stretch; height: 23px; }
+  .d-hi { border-image: url(assets/ui/controls/dialog-button-highlight.png) 0 16 fill / 0 16px stretch; height: 23px; }
+  .d-down { border-image: url(assets/ui/controls/dialog-button-down.png) 0 16 fill / 0 16px stretch; height: 23px; }
+  .d-dis { border-image: url(assets/ui/controls/dialog-button-disabled.png) 0 16 fill / 0 16px stretch; height: 23px; color: #808080; }
+  .img { background-size: 100% 100%; background-repeat: no-repeat; }
+  .px32 { width: 32px; height: 32px; } .px27 { width: 27px; height: 27px; } .px22 { width: 22px; height: 22px; } .px16 { width: 16px; height: 16px; }
+  .dd { width: 200px; height: 30px; border-image: url(assets/ui/controls/dropdown.png) 26 fill / 13px / 7px 8px 9px 8px stretch; border-style: solid; box-sizing: border-box; position: relative; display: flex; align-items: center; padding-left: 10px; color: #fff; }
+  .inp { width: 260px; height: 18px; border-image: url(assets/ui/controls/input.png) 0 16 fill / 0 8px stretch; border-style: solid; box-sizing: border-box; }
+  .inpl { width: 320px; height: 30px; border-image: url(assets/ui/controls/input-large.png) 0 16 fill / 0 8px stretch; border-style: solid; box-sizing: border-box; }
+  .frame { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #d6cfbf; }
+  .f-panel { width: 360px; height: 200px; border-image: url(assets/ui/frames/panel-frame.png) 150 150 64 150 / 75px 75px 32px 75px repeat; border-style: solid; }
+  .f-dialog { width: 300px; height: 200px; border-image: url(assets/ui/frames/dialog-frame.png) 128 / 32px repeat; border-style: solid; background: url(assets/ui/backgrounds/dialog.png) 0 0 / 64px repeat; background-clip: padding-box; }
+  .f-inset { width: 220px; height: 120px; border-image: url(assets/ui/frames/inset-frame.png) 6 / 6px / 1px stretch; border-style: solid; border-width: 3px; }
+  .f-tip { width: 200px; height: 80px; border-image: url(assets/ui/frames/tooltip-frame.png) 7 / 7px / 0 stretch; border-style: solid; border-width: 4px; background: rgb(23 23 48 / .9); background-clip: padding-box; }
+  .f-text { width: 200px; height: 80px; border-image: url(assets/ui/frames/textbox-frame.png) 8 fill / 8px stretch; border-style: solid; border-width: 5px; }
+  .f-menu { width: 160px; height: 120px; border-image: url(assets/ui/controls/menu.png) 30 fill / 15px / 4px stretch; border-style: solid; border-width: 11px; }
+  .f-name { width: 140px; height: 26px; border-image: url(assets/ui/controls/nameframe.png) 16 14 16 14 fill / 8px 7px 8px 7px / 5px 4px stretch; border-style: solid; border-width: 0; }
+  .f-th { width: 420px; height: 90px; border-image: url(assets/ui/frames/talkinghead-bg.png) 24 fill / 24px stretch; border-style: solid; border-width: 24px; }
+  .f-head { width: 260px; height: 39px; border-image: url(assets/ui/frames/dialog-header.png) 0 128 fill / 0 32px round; border-style: solid; color: #ffd100; }
+  .toast { width: 270px; height: 58px; background: url(assets/ui/frames/toast.png) 0 0 / 100% 100% no-repeat; }
+  .bar { position: relative; width: 300px; height: 15px; border-image: url(assets/ui/controls/castbar-frame.png) 0 20 fill / 0 10px stretch; border-style: solid; box-sizing: border-box; }
+  .bar::before { content: ""; position: absolute; inset: 1px; background: url(assets/ui/controls/castbar-background.png) 0 0 / 100% 100% no-repeat; }
+  .bar i { position: absolute; left: 2px; top: 2px; bottom: 2px; background: url(assets/ui/controls/castbar-fill.png) 0 0 / 100% 100% no-repeat; }
+  .bar.ch i { background-image: url(assets/ui/controls/castbar-fill-channel.png); }
+  .bar b { position: absolute; top: -6px; width: 5px; height: 27px; background: url(assets/ui/controls/castbar-pip.png) 0 0 / 100% 100% no-repeat; }
+  .slot { position: relative; width: 40px; height: 40px; }
+  .slot > span { position: absolute; inset: 0; background-size: 100% 100%; }
+  .scroll { width: 8px; height: 140px; display: flex; flex-direction: column; }
+  .tile { width: 220px; height: 120px; border: 1px solid #333; }
+  .icons img { display: block; }
+</style>
+</head>
+<body>
+<h2>Кнопки: Normal · Hover · Pressed · Disabled (ширина 90 / 180 px)</h2>
+<div class="row">
+  <div class="cell"><span class="btn b-up" style="width:90px">Скачать</span><small>up</small></div>
+  <div class="cell"><span class="btn b-hi" style="width:90px">Скачать</span><small>highlight</small></div>
+  <div class="cell"><span class="btn b-down" style="width:90px">Скачать</span><small>down</small></div>
+  <div class="cell"><span class="btn b-dis" style="width:90px">Скачать</span><small>disabled</small></div>
+  <div class="cell"><span class="btn b-up" style="width:180px">Проверить компоненты</span><small>up 180</small></div>
+  <div class="cell"><span class="btn b-hi" style="width:180px">Проверить компоненты</span><small>highlight 180</small></div>
+</div>
+<div class="row" style="margin-top:8px">
+  <div class="cell"><span class="btn d-up" style="width:130px">Закрыть</span><small>dialog up</small></div>
+  <div class="cell"><span class="btn d-hi" style="width:130px">Закрыть</span><small>highlight</small></div>
+  <div class="cell"><span class="btn d-down" style="width:130px">Закрыть</span><small>down</small></div>
+  <div class="cell"><span class="btn d-dis" style="width:130px">Закрыть</span><small>disabled</small></div>
+  <div class="cell"><span class="img px32" style="background-image:url(assets/ui/controls/square-up.png)"></span><small>square up</small></div>
+  <div class="cell"><span class="img px32" style="background-image:url(assets/ui/controls/square-highlight.png)"></span><small>hl</small></div>
+  <div class="cell"><span class="img px32" style="background-image:url(assets/ui/controls/square-down.png)"></span><small>down</small></div>
+  <div class="cell"><span class="img px32" style="background-image:url(assets/ui/controls/square-disabled.png)"></span><small>dis</small></div>
+</div>
+<h2>Выпадающий список, стрелки, поля ввода, флажки, переключатели</h2>
+<div class="row">
+  <div class="dd">MP4</div>
+  <div class="cell"><span class="img px27" style="background-image:url(assets/ui/controls/dropdown-arrow.png)"></span><small>normal</small></div>
+  <div class="cell"><span class="img px27" style="background-image:url(assets/ui/controls/dropdown-arrow-hover.png)"></span><small>hover</small></div>
+  <div class="cell"><span class="img px27" style="background-image:url(assets/ui/controls/dropdown-arrow-pressed.png)"></span><small>pressed</small></div>
+  <div class="cell"><span class="img px27" style="background-image:url(assets/ui/controls/dropdown-arrow-open.png)"></span><small>open</small></div>
+  <div class="cell"><span class="img px27" style="background-image:url(assets/ui/controls/dropdown-arrow-disabled.png)"></span><small>disabled</small></div>
+  <div class="inp"></div><div class="inpl"></div>
+</div>
+<div class="row" style="margin-top:8px">
+  <div class="cell"><span class="img px22" style="background-image:url(assets/ui/controls/checkbox-up.png)"></span><small>check up</small></div>
+  <div class="cell"><span class="img px22" style="background-image:url(assets/ui/controls/checkbox-up.png),url(assets/ui/controls/checkbox-highlight.png);background-image:url(assets/ui/controls/checkbox-highlight.png),url(assets/ui/controls/checkbox-up.png)"></span><small>hover</small></div>
+  <div class="cell"><span class="img px22" style="background-image:url(assets/ui/controls/checkbox-down.png)"></span><small>down</small></div>
+  <div class="cell"><span class="img px22" style="background-image:url(assets/ui/controls/checkbox-check.png),url(assets/ui/controls/checkbox-up.png)"></span><small>checked</small></div>
+  <div class="cell"><span class="img px22" style="background-image:url(assets/ui/controls/checkbox-check-disabled.png),url(assets/ui/controls/checkbox-up.png)"></span><small>checked dis</small></div>
+  <div class="cell"><span class="img" style="width:30px;height:28px;background-size:contain;background-image:url(assets/ui/controls/menu-check.png)"></span><small>menu check</small></div>
+  <div class="cell"><span class="img px16" style="background-image:url(assets/ui/controls/radio-normal.png)"></span><small>radio</small></div>
+  <div class="cell"><span class="img px16" style="background-image:url(assets/ui/controls/radio-highlight.png)"></span><small>hover</small></div>
+  <div class="cell"><span class="img px16" style="background-image:url(assets/ui/controls/radio-checked.png),url(assets/ui/controls/radio-normal.png)"></span><small>checked</small></div>
+  <div class="cell"><span class="img px16" style="background-image:url(assets/ui/controls/radio-disabled.png),url(assets/ui/controls/radio-normal.png)"></span><small>disabled</small></div>
+  <div class="cell"><div class="scroll">
+    <span style="height:11px;background:url(assets/ui/controls/scroll-arrow-up.png) center/8px 6px no-repeat"></span>
+    <span style="height:8px;background:url(assets/ui/controls/scroll-track-top.png) 0 0/8px 8px"></span>
+    <span style="flex:1;position:relative;background:url(assets/ui/controls/scroll-track-middle.png) 0 0/8px 1px repeat-y">
+      <span style="position:absolute;left:0;top:20px;width:8px;height:8px;background:url(assets/ui/controls/scroll-thumb-top.png) 0 0/8px 8px"></span>
+      <span style="position:absolute;left:0;top:28px;width:8px;height:30px;background:url(assets/ui/controls/scroll-thumb-middle.png) 0 0/8px 715px"></span>
+      <span style="position:absolute;left:0;top:58px;width:8px;height:8px;background:url(assets/ui/controls/scroll-thumb-bottom.png) 0 0/8px 8px"></span>
+    </span>
+    <span style="height:8px;background:url(assets/ui/controls/scroll-track-bottom.png) 0 0/8px 8px"></span>
+    <span style="height:11px;background:url(assets/ui/controls/scroll-arrow-down.png) center/8px 6px no-repeat"></span>
+  </div><small>скролл</small></div>
+</div>
+<h2>Слоты, свечения, прогресс</h2>
+<div class="row">
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot.png)"></span></div><small>slot</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot.png)"></span><span style="background-image:url(assets/ui/controls/slot-highlight.png)"></span></div><small>hover</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot-pressed.png)"></span></div><small>pressed</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot.png)"></span><span style="background-image:url(assets/ui/controls/glow-blue.png);mix-blend-mode:screen"></span></div><small>active</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot.png)"></span><span style="background-image:url(assets/ui/controls/glow-green.png);mix-blend-mode:screen"></span></div><small>done</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/slot.png)"></span><span style="background-image:url(assets/ui/controls/glow-orange.png);mix-blend-mode:screen"></span></div><small>warning</small></div>
+  <div class="cell"><div class="slot"><span style="background-image:url(assets/ui/controls/bag-slot.png)"></span></div><small>bag</small></div>
+  <div class="cell"><div class="slot" style="width:56px;height:56px"><span style="background-image:url(assets/ui/animations/slot-flash.png);mix-blend-mode:screen"></span></div><small>flash</small></div>
+  <div class="cell"><div class="slot" style="width:36px;height:36px"><span style="background-image:url(assets/ui/controls/round-highlight.png)"></span></div><small>round</small></div>
+  <div class="cell"><div class="bar"><i style="width:45%"></i><b style="left:46%"></b></div><small>загрузка 45%</small></div>
+  <div class="cell"><div class="bar ch"><i style="width:72%"></i></div><small>конвертация 72%</small></div>
+</div>
+<h2>Рамки (nine-slice при разных размерах)</h2>
+<div class="row" style="align-items:flex-start">
+  <div class="frame f-panel">panel-frame</div>
+  <div class="frame f-dialog">dialog-frame</div>
+  <div class="cell"><div class="frame f-head">Заголовок диалога</div><div class="frame f-inset">inset-frame</div></div>
+  <div class="cell"><div class="frame f-tip">tooltip-frame</div><div class="frame f-text">textbox-frame</div></div>
+  <div class="cell"><div class="frame f-menu">menu</div><div class="frame f-name">nameframe</div></div>
+</div>
+<div class="row" style="margin-top:10px">
+  <div class="frame f-th">talkinghead-bg</div>
+  <div class="toast"></div>
+  <div class="cell"><img src="assets/ui/frames/portrait-bg.png" width="69" height="69" alt=""><small>portrait-bg</small></div>
+  <div class="cell"><img src="assets/ui/frames/portrait-frame.png" width="86" height="86" alt=""><small>portrait-frame</small></div>
+  <div class="cell"><img src="assets/ui/animations/talkinghead-sheen.png" width="262" height="34" alt=""><small>sheen</small></div>
+  <div class="cell"><img src="assets/ui/animations/talkinghead-top-bar.png" width="81" height="23" alt=""><small>top bar</small></div>
+  <div class="cell"><img src="assets/ui/animations/toast-shine.png" width="67" height="72" alt=""><small>shine</small></div>
+</div>
+<h2>Иконки 96 → 34 px и 48 → 20 px, статусы</h2>
+<div class="row icons" id="icons"></div>
+<h2>Тайлы (видны ли швы)</h2>
+<div class="row">
+  <div class="cell"><div class="tile" style="background:url(assets/ui/backgrounds/rock.png) 0 0/256px repeat"></div><small>rock (512 при 50%)</small></div>
+  <div class="cell"><div class="tile" style="background:url(assets/ui/backgrounds/marble.png) 0 0/128px repeat"></div><small>marble</small></div>
+  <div class="cell"><div class="tile" style="background:url(assets/ui/backgrounds/dialog.png) 0 0/64px repeat"></div><small>dialog</small></div>
+  <div class="cell"><div class="tile" style="background:url(assets/ui/backgrounds/top-streaks.png) 0 0/256px 43px repeat-x #222"></div><small>top-streaks</small></div>
+</div>
+<script>
+  const names = ["audio", "copytext", "download", "folder", "instagram", "link", "pinterest", "playlist", "subtitles", "themes", "video", "vkvideo", "youtube"];
+  const box = document.getElementById("icons");
+  for (const n of names) {
+    const c = document.createElement("div"); c.className = "cell";
+    c.innerHTML = `<img src="assets/icons/${n}-96.png" width="34" height="34" alt=""><img src="assets/icons/${n}-48.png" width="20" height="20" alt=""><small>${n}</small>`;
+    box.append(c);
+  }
+  for (const s of ["check", "fail", "ok", "processing", "warning"]) {
+    const c = document.createElement("div"); c.className = "cell";
+    c.innerHTML = `<img src="assets/ui/controls/status-${s}.png" height="20" alt=""><small>${s}</small>`;
+    box.append(c);
+  }
+  const z = Number((location.hash.match(/zoom=([\d.]+)/) || [])[1] || 1);
+  document.documentElement.style.zoom = z;
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+{
+ "note": "LIVE-проверки Little Alexey. Ссылки — короткие публичные материалы; для Instagram Reel, Pinterest и VK-клипа взяты ссылки из тестов самих экстракторов yt-dlp 2026.12.12 (_TESTS). Если материал удалён, проверка получает BLOCKED с подсказкой — замените ссылку публикацией того же типа (поле type). expect: kind (video | post | playlist | error), videos (минимум видео), download (скачать короткий файл и проверить FFprobe). known_issue — известная отложенная проблема (DEFERRED_ISSUES.md). alternatives — запасные ссылки того же типа: если основная недоступна (BLOCKED), проверяется следующая. check_positions — проверить, что каждая позиция (--playlist-items N, как в приложении) и img_index дают тот же элемент, что в полном списке.",
+ "cases": [
+  {
+   "id": "LIVE-YT-01",
+   "platform": "YouTube",
+   "type": "обычное видео",
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "expect": {
+    "kind": "video",
+    "download": true
+   }
+  },
+  {
+   "id": "LIVE-YT-02",
+   "platform": "YouTube",
+   "type": "youtu.be с временной меткой",
+   "url": "https://youtu.be/jNQXAC9IVRw?t=5",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-YT-03",
+   "platform": "YouTube",
+   "type": "Shorts",
+   "url": "https://www.youtube.com/shorts/tPEE9ZwTmy0",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-YT-04",
+   "platform": "YouTube",
+   "type": "мобильная ссылка",
+   "url": "https://m.youtube.com/watch?v=jNQXAC9IVRw",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-YT-05",
+   "platform": "YouTube",
+   "type": "встроенное видео",
+   "url": "https://www.youtube.com/embed/jNQXAC9IVRw",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-YT-06",
+   "platform": "YouTube",
+   "type": "плейлист (первые элементы)",
+   "url": "https://www.youtube.com/playlist?list=PLBCF2DAC6FFB574DE",
+   "expect": {
+    "kind": "playlist",
+    "videos": 2,
+    "flat": true
+   }
+  },
+  {
+   "id": "LIVE-YT-07",
+   "platform": "YouTube",
+   "type": "вкладка канала Videos",
+   "url": "https://www.youtube.com/@YouTube/videos",
+   "expect": {
+    "kind": "playlist",
+    "videos": 2,
+    "flat": true
+   }
+  },
+  {
+   "id": "LIVE-YT-08",
+   "platform": "YouTube",
+   "type": "YouTube Music",
+   "url": "https://music.youtube.com/watch?v=jNQXAC9IVRw",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-YT-09",
+   "platform": "YouTube",
+   "type": "несуществующее видео",
+   "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+   "expect": {
+    "kind": "error"
+   }
+  },
+  {
+   "id": "LIVE-IG-01",
+   "platform": "Instagram",
+   "type": "карусель с несколькими видео (ссылка пользователя)",
+   "url": "https://www.instagram.com/petertarka/p/Dg7o2IxFV72/",
+   "expect": {
+    "kind": "post",
+    "videos": 4,
+    "download": true
+   },
+   "note": "Windows 17.12.2026: 6 элементов, 4 видео"
+  },
+  {
+   "id": "LIVE-IG-02",
+   "platform": "Instagram",
+   "type": "Reel",
+   "url": "https://www.instagram.com/reel/Chunk8-jurw/",
+   "expect": {
+    "kind": "video"
+   },
+   "source": "yt-dlp instagram.py _TESTS (reel, «Video by instagram»)"
+  },
+  {
+   "id": "LIVE-IG-03",
+   "platform": "Instagram",
+   "type": "карусель с img_index",
+   "url": "https://www.instagram.com/p/Dg7o2IxFV72/?img_index=2",
+   "expect": {
+    "kind": "post",
+    "videos": 2
+   },
+   "check_positions": true
+  },
+  {
+   "id": "LIVE-PI-01",
+   "platform": "Pinterest",
+   "type": "видеопин",
+   "url": "https://www.pinterest.com/pin/1084663891475263837/",
+   "expect": {
+    "kind": "video",
+    "download": true
+   },
+   "source": "yt-dlp pinterest.py _TESTS (видеопин, mp4)",
+   "alternatives": [
+    "https://www.pinterest.com/pin/664281013778109217/",
+    "https://www.pinterest.com/pin/850476710920021069/"
+   ],
+   "note": "664281013778109217 на Windows 17.12.2026: «не отдаёт без входа»; 850476710920021069 — публичный видеопин из примера сервиса транскрибации, не проверен"
+  },
+  {
+   "id": "LIVE-PI-02",
+   "platform": "Pinterest",
+   "type": "известная проблемная карусель",
+   "url": "https://ru.pinterest.com/pin/373939575332263872/",
+   "expect": {
+    "kind": "post",
+    "videos": 2,
+    "download": true
+   },
+   "known_issue": "D-01",
+   "note": "Windows 17.12.2026 04:33: метаданные вернули 4 элемента, 4 видео (раньше — «нет видео»). Скачивание проверяется с этого прогона; D-01 закрывается только после него и проверки в приложении."
+  },
+  {
+   "id": "LIVE-VK-01",
+   "platform": "VK Видео",
+   "type": "обычное видео vkvideo.ru",
+   "url": "https://vkvideo.ru/video-18403220_456239696",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-VK-02",
+   "platform": "VK Видео",
+   "type": "видео vk.com",
+   "url": "https://vk.com/video-18403220_456239696",
+   "expect": {
+    "kind": "video"
+   }
+  },
+  {
+   "id": "LIVE-VK-03",
+   "platform": "VK Видео",
+   "type": "клип",
+   "url": "https://vk.com/clip30014565_456240946",
+   "expect": {
+    "kind": "video"
+   },
+   "source": "yt-dlp vk.py _TESTS (only_matching: доступность не гарантирована)"
+  }
+ ]
+}

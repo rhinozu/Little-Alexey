@@ -1,0 +1,13 @@
+﻿Little Alexey — проверка обновления приложения (изолированная TEST-установка)
+Дата: 2026-12-17 19:06:10; Microsoft Windows NT 10.0.19045.0
+
+PASS        UPDTEST-build — TEST 0.9.0 и TEST 0.9.1 собраны (MSVC) и подписаны временным ключом
+PASS        UPDTEST-install-old — установлена TEST 0.9.0 в C:\Users\rhino\AppData\Local\Little Alexey TEST
+PASS        UPDTEST-detect — приложение запросило latest.json: 1 раз
+PASS        UPDTEST-download — пакет 0.9.1 скачан с тестового сервера
+PASS        UPDTEST-installed — версия программы после обновления: 0.9.1 (подпись проверена приложением до запуска установщика)
+PASS        UPDTEST-data-kept — файл в папке данных TEST-версии сохранился
+PASS        UPDTEST-settings-kept — папка WebView2 с настройками на месте
+PASS        UPDTEST-restarted — программа снова запущена после обновления
+
+Итого FAIL: 0

@@ -1,0 +1,12 @@
+﻿Little Alexey: проверка синтаксиса PowerShell (Parser.ParseFile)
+Дата: 2026-12-17 19:13:08; PowerShell 5.1.19041.6456 (Desktop); Microsoft Windows NT 10.0.19045.0
+
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\tests\run-tests.ps1  (BOM: 1, токенов: 6092)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\tests\check-syntax.ps1  (BOM: 1, токенов: 630)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\tests\perf\measure-audio.ps1  (BOM: 1, токенов: 2977)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\scripts\prepare-windows-tools.ps1  (BOM: 0, токенов: 245)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\scripts\build-msvc.ps1  (BOM: 1, токенов: 2866)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\scripts\cleanup-0.9.0.ps1  (BOM: 1, токенов: 760)
+OK        E:\PROJECTS\Vibecoding\Little-Alexey\scripts\test-update-local.ps1  (BOM: 1, токенов: 1444)
+
+Итого проблем: 0

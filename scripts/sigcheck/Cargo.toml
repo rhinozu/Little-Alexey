@@ -1,0 +1,14 @@
+# Checks a Tauri update signature (.sig) against the installer and the public key exactly like the
+# app's updater does (minisign-verify, same version as tauri-plugin-updater 2.14.1). Used by
+# scripts/build-msvc.ps1; no private key involved.
+[package]
+name = "little-alexey-sigcheck"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+minisign-verify = "=0.3.2"
+base64 = "0.22"

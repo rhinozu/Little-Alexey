@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru" data-theme="wow-v2" data-motion="on" data-intro="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Little Alexey — Загрузка видео</title>
+  <link rel="stylesheet" href="themes/themes.css">
+  <!-- One complete stylesheet per theme; themes.js switches them on and off (media). -->
+  <link rel="stylesheet" href="style.css" data-skin="wow-v2">
+  <link rel="stylesheet" href="themes/survival/survival.css" data-skin="survival" media="not all">
+  <script src="themes/themes.js"></script>
+  <script src="audio.js" defer></script>
+  <script src="dropdown.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="selftest.js" defer></script>
+  <script src="updates.js" defer></script>
+</head>
+<body>
+  <!-- Own compact title bar (the window has no system frame, see tauri.conf.json "decorations": false).
+       Dragging and double-click maximise come from Tauri's data-tauri-drag-region; Windows itself
+       keeps resizing at the edges, Aero Snap, Win+arrows and Alt+F4. -->
+  <div class="titlebar" id="titlebar" data-tauri-drag-region>
+    <span class="titlebar-title" data-tauri-drag-region>Little Alexey</span>
+    <div class="titlebar-buttons">
+      <button type="button" class="titlebar-button" id="window-minimize" aria-label="Свернуть" data-tip="Свернуть"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5h7"/></svg></button>
+      <button type="button" class="titlebar-button" id="window-maximize" aria-label="Развернуть" data-tip="Развернуть"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="glyph-max" d="M1.5 1.5h7v7h-7z"/><path class="glyph-restore" d="M3 1.5h5.5V7M1.5 3h5.5v5.5H1.5z"/></svg></button>
+      <button type="button" class="titlebar-button close" id="window-close" aria-label="Закрыть" data-tip="Закрыть"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 1.8l6.4 6.4M8.2 1.8L1.8 8.2"/></svg></button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="talking-head">
+      <span class="th-glow" aria-hidden="true"></span><span class="th-sheen" aria-hidden="true"></span>
+      <div class="brand">
+        <!-- Layers as in TalkingHeadUI: PortraitBg, the character (one looping video), PortraitFrame. -->
+        <button type="button" class="portrait" id="avatar" aria-label="Little Alexey: поприветствовать" data-tip="Поприветствовать">
+          <img class="portrait-bg" src="assets/ui/frames/portrait-bg.png" alt="">
+          <img class="portrait-static" id="avatar-static" src="assets/avatar/alexey-static.png" alt="" hidden>
+          <video class="portrait-video" id="avatar-video" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video>
+          <span class="portrait-frame" aria-hidden="true"></span>
+        </button>
+        <span class="brand-text">
+          <span class="brand-name">Little Alexey</span>
+          <span class="brand-subtitle">Скачивание видео и аудио</span>
+        </span>
+      </div>
+      <div class="toast-zone" aria-hidden="true"><div class="quest-toast" id="quest-toast" hidden><span class="quest-toast-icon"></span><span class="quest-toast-text"><strong>Загрузка завершена</strong><small id="quest-toast-file"></small></span><span class="quest-toast-shine"></span></div></div>
+      <div class="update-controls">
+        <span id="component-summary" class="status-label" role="status" aria-live="polite" hidden><span class="status-light" aria-hidden="true"></span><span class="status-text"></span></span>
+        <label class="check-row music-toggle" for="music" data-tip="Фоновая музыка"><input class="wow-check" id="music" type="checkbox" checked><span>Музыка</span></label>
+        <div class="menu-anchor">
+          <button type="button" class="icon-art" id="theme-button" data-icon="themes" aria-label="Тема и анимации" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" data-tip="Тема и анимации"></button>
+          <div class="menu" id="theme-menu" role="menu" hidden></div>
+        </div>
+        <button type="button" class="wow-button" id="check-components" disabled><span>Проверить компоненты</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p class="hint">Вставь ссылку и выбери, что сохранить.</p>
+      <div class="platforms-wrap">
+        <span class="platforms-label" id="platforms-label">Поддерживаются</span>
+        <ul class="platforms" aria-labelledby="platforms-label">
+          <li><span class="item-icon" data-icon="youtube" aria-hidden="true"></span><span class="item-name">YouTube</span></li>
+          <li><span class="item-icon" data-icon="instagram" aria-hidden="true"></span><span class="item-name">Instagram</span></li>
+          <li><span class="item-icon" data-icon="pinterest" aria-hidden="true"></span><span class="item-name">Pinterest</span></li>
+          <li><span class="item-icon" data-icon="vkvideo" aria-hidden="true"></span><span class="item-name">VK Видео</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <form class="panel download-card" id="download-form" novalidate aria-labelledby="form-title">
+        <div class="panel-title"><h2 id="form-title">Новая загрузка</h2></div>
+        <div class="panel-body">
+          <div class="link-section">
+            <label for="video-url">Ссылка на видео</label>
+            <div class="url-box">
+              <span class="glyph" data-icon="link" aria-hidden="true"></span>
+              <input id="video-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…" aria-describedby="url-error">
+              <button type="button" class="icon-art small" id="copy-caption" data-icon="copytext" data-tip="Скопировать текст публикации" aria-label="Скопировать текст публикации" hidden></button>
+              <button type="button" class="wow-button small" id="paste"><span>Вставить</span></button>
+            </div>
+            <p id="url-error" class="input-error" role="status" hidden></p>
+            <div id="batch" class="batch" hidden>
+              <div class="batch-head"><span id="batch-count" role="status"></span><button type="button" class="batch-clear" id="batch-clear">Очистить</button></div>
+              <ul id="batch-list" class="batch-list" aria-label="Ссылки для загрузки"></ul>
+            </div>
+
+            <div class="options">
+              <div class="field">
+                <label for="format">Формат</label>
+                <select id="format" class="wow-select">
+                  <optgroup label="Видео">
+                    <option value="video:mp4">MP4</option>
+                    <option value="video:mkv">MKV</option>
+                    <option value="video:webm">WebM</option>
+                    <option value="video:mov">MOV</option>
+                    <option value="video:original">Original</option>
+                  </optgroup>
+                  <optgroup label="Аудио">
+                    <option value="audio:mp3">MP3</option>
+                    <option value="audio:m4a">M4A</option>
+                    <option value="audio:wav">WAV</option>
+                    <option value="audio:flac">FLAC</option>
+                    <option value="audio:opus">Opus</option>
+                    <option value="audio:ogg">OGG</option>
+                    <option value="audio:original">Original</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quality">Качество</label>
+                <select id="quality" class="wow-select"></select>
+              </div>
+              <div class="field folder-field">
+                <label for="folder">Папка сохранения</label>
+                <button type="button" class="folder-button" id="folder" aria-describedby="folder-error">
+                  <span class="glyph" data-icon="folder" aria-hidden="true"></span><span id="folder-name">Выбрать папку</span><span class="ellipsis" aria-hidden="true">···</span>
+                </button>
+              </div>
+            </div>
+            <p id="folder-error" class="input-error" role="status" hidden></p>
+          </div>
+
+          <div class="caption-section inset">
+            <div class="caption-heading">
+              <span class="item-icon" data-icon="subtitles" aria-hidden="true"></span>
+              <div>
+                <label for="captions">Субтитры</label>
+                <p>Отдельный файл .srt рядом с файлом</p>
+              </div>
+              <input class="wow-check" id="captions" type="checkbox" role="switch" aria-controls="caption-options" checked>
+            </div>
+            <div id="caption-options" class="caption-options">
+              <div class="field language-field">
+                <label for="language">Язык</label>
+                <select id="language" class="wow-select">
+                  <option value="russian">Русский</option>
+                  <option value="english">Английский</option>
+                  <option value="original">Язык оригинала</option>
+                </select>
+              </div>
+              <label class="speech-option" for="speech">
+                <input class="wow-check" id="speech" type="checkbox" checked>
+                <span><strong>Распознать речь</strong><small>На языке речи, если готовых субтитров нет</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <div class="footer-info">
+              <div class="menu-anchor">
+                <button type="button" class="square-button" id="advanced-button" aria-label="Дополнительно" aria-haspopup="dialog" aria-expanded="false" aria-controls="advanced" data-tip="Дополнительно: предел качества, HDR, плейлисты">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>
+                </button>
+                <div class="menu popover" id="advanced" role="dialog" aria-label="Дополнительные настройки" hidden>
+                  <h3>Предел качества</h3>
+                  <label class="radio"><input type="radio" name="limit" value="strict" checked><span>Не выше выбранного</span></label>
+                  <label class="radio"><input type="radio" name="limit" value="prefer"><span>Ближайшее, если нет такого</span></label>
+                  <label class="radio"><input type="radio" name="limit" value="exact"><span>Только выбранное</span></label>
+                  <h3>Видео</h3>
+                  <label class="check-row"><input class="wow-check" type="checkbox" id="hdr"><span>Сохранять HDR, если он есть</span></label>
+                  <h3>Плейлисты</h3>
+                  <label class="check-row"><input class="wow-check" type="checkbox" id="playlist-folder" checked><span>Отдельная папка плейлиста</span></label>
+                  <label class="check-row"><input class="wow-check" type="checkbox" id="playlist-numbers" checked><span>Номер в начале имени файла</span></label>
+                </div>
+              </div>
+              <p id="format-summary"><span class="glyph" id="format-kind" data-icon="video" aria-hidden="true"></span><span class="format"><span id="format-badge">MP4</span></span><span id="format-note">H.264 и AAC, если есть</span></p>
+            </div>
+            <button type="submit" class="wow-button primary" id="download" disabled>
+              <span class="glyph" data-icon="download" aria-hidden="true"></span><span id="download-label">Скачать видео</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="panel-title queue-heading">
+          <h2 id="queue-title">Загрузки</h2><span class="count"><span id="queue-count" aria-label="Количество загрузок">0</span></span>
+          <button class="wow-button tiny clear" id="clear" type="button" hidden><span>Очистить</span></button>
+        </div>
+        <div class="panel-body queue-body">
+          <div class="queue-content inset" tabindex="0" role="region" aria-label="Список загрузок">
+            <div class="empty" id="empty">
+              <span class="bag-slot" aria-hidden="true"></span>
+              <p>Пока нет загрузок</p>
+              <small>Здесь появятся видео и их прогресс.</small>
+            </div>
+            <ul id="tasks" class="tasks" aria-label="Задачи загрузки"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footnote">
+      <p class="footnote-text"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Распознавание речи работает на компьютере.</p>
+      <div class="diagnostics" role="group" aria-label="Диагностика">
+        <span class="diag-indicator" id="diag-indicator" data-state="off" role="status" data-tip="Журнал: проверка…"><span class="visually-hidden" id="diag-indicator-text">Журнал: проверка</span></span>
+        <button type="button" class="wow-button tiny" id="open-selftest" data-tip="Проверка всех функций с тестовыми загрузками из интернета"><span>Проверить приложение</span></button>
+        <button type="button" class="wow-button tiny" id="open-journal"><span>Журнал</span></button>
+        <button type="button" class="wow-button tiny" id="open-report"><span>Отчёт</span></button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="update-dialog" class="wow-dialog" aria-labelledby="update-title">
+    <h2 id="update-title" class="dialog-title"><span>Компоненты Little Alexey</span></h2>
+    <p id="update-message" role="status"></p>
+    <ul class="component-results" id="component-results" hidden></ul>
+    <p class="app-update-line" id="app-update-line" role="status" hidden></p>
+    <p id="log-error" class="input-error" role="status" hidden></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="open-log"><span>Открыть журнал</span></button>
+      <button type="submit" class="dialog-button"><span>Закрыть</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="choice-dialog" class="wow-dialog narrow" aria-labelledby="choice-title">
+    <h2 id="choice-title" class="dialog-title"><span>Ссылка из плейлиста</span></h2>
+    <p class="dialog-lead"><span class="item-icon" data-icon="playlist" aria-hidden="true"></span><span>В ссылке есть видео и плейлист. Что скачать?</span></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="dialog-button" value="cancel"><span>Отмена</span></button>
+      <button type="submit" class="dialog-button" value="playlist"><span>Плейлист</span></button>
+      <button type="submit" class="dialog-button" value="video"><span>Только это видео</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="playlist-dialog" class="wow-dialog wide" aria-labelledby="playlist-title">
+    <h2 id="playlist-title" class="dialog-title"><span>Плейлист</span></h2>
+    <p id="playlist-meta" class="dialog-lead" role="status">Загрузка списка…</p>
+    <div class="playlist-tools" id="playlist-tools" hidden>
+      <button type="button" class="link-button" id="playlist-all">Выбрать всё</button>
+      <button type="button" class="link-button" id="playlist-none">Снять выбор</button>
+      <span id="playlist-selected" role="status"></span>
+    </div>
+    <ul class="playlist-list inset" id="playlist-list" aria-label="Видео плейлиста"></ul>
+    <p id="playlist-error" class="input-error" role="status" hidden></p>
+    <div class="playlist-options" id="playlist-options" hidden>
+      <label class="check-row"><input class="wow-check" type="checkbox" id="playlist-folder-now"><span id="playlist-folder-label">Отдельная папка</span></label>
+      <label class="check-row"><input class="wow-check" type="checkbox" id="playlist-numbers-now"><span>Нумерация файлов</span></label>
+    </div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="dialog-button" value="cancel"><span>Отмена</span></button>
+      <button type="submit" class="dialog-button" id="playlist-download" value="download" disabled><span>Скачать выбранное</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="journal-dialog" class="wow-dialog wide journal" aria-labelledby="journal-title">
+    <h2 id="journal-title" class="dialog-title"><span>Журнал</span></h2>
+    <div class="journal-filters" role="group" aria-label="Уровни записей">
+      <label class="check-row"><input class="wow-check" type="checkbox" data-level="INFO" checked><span class="lvl-info">INFO</span></label>
+      <label class="check-row"><input class="wow-check" type="checkbox" data-level="WARN" checked><span class="lvl-warn">WARN</span></label>
+      <label class="check-row"><input class="wow-check" type="checkbox" data-level="ERROR" checked><span class="lvl-error">ERROR</span></label>
+      <span class="journal-meta" id="journal-meta" role="status"></span>
+    </div>
+    <div class="chat-log" id="journal-lines" tabindex="0" role="log" aria-label="Записи журнала"></div>
+    <div class="journal-more"><button type="button" class="link-button" id="journal-older" hidden>Показать более ранние</button></div>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="journal-copy"><span>Копировать</span></button>
+      <button type="button" class="dialog-button" id="journal-folder"><span>Папка журналов</span></button>
+      <button type="button" class="dialog-button" id="journal-export"><span>Экспорт отчёта</span></button>
+      <button type="submit" class="dialog-button"><span>Закрыть</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="report-dialog" class="wow-dialog" aria-labelledby="report-title">
+    <h2 id="report-title" class="dialog-title"><span>Диагностический отчёт</span></h2>
+    <p class="dialog-lead" id="report-lead">Архив сохраняется только на этом компьютере, в выбранную папку. Ничего не отправляется автоматически.</p>
+    <ul class="report-contents inset" id="report-contents"></ul>
+    <p class="report-note">Не входят: скачанные файлы, модели, ссылки, названия публикаций, cookies, пароли, содержимое буфера обмена. Пути с именем пользователя заменяются на %USERPROFILE%.</p>
+    <p class="input-error" id="report-error" role="status" hidden></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="report-save"><span>Сохранить ZIP…</span></button>
+      <button type="button" class="dialog-button" id="report-reveal" hidden><span>Открыть папку</span></button>
+      <button type="submit" class="dialog-button"><span>Закрыть</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="app-update-dialog" class="wow-dialog" aria-labelledby="app-update-title">
+    <h2 id="app-update-title" class="dialog-title"><span>Обновление Little Alexey</span></h2>
+    <p id="app-update-text"></p>
+    <pre class="app-update-notes inset" id="app-update-notes" hidden></pre>
+    <div class="bar" id="app-update-bar" role="progressbar" aria-label="Скачивание обновления" hidden><span class="bar-fill"></span><span class="bar-text"></span></div>
+    <p class="app-update-status" id="app-update-status" role="status"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="app-update-install"><span>Установить</span></button>
+      <button type="submit" class="dialog-button" id="app-update-later"><span>Позже</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="selftest-dialog" class="wow-dialog selftest" aria-labelledby="selftest-title">
+    <h2 id="selftest-title" class="dialog-title"><span>Проверка приложения</span></h2>
+    <p class="dialog-lead">Проверка использует интернет: скачивает небольшие тестовые видео во временную папку и затем удаляет их. Ваши загрузки, файлы и настройки не меняются.</p>
+    <div class="bar" id="selftest-bar" role="progressbar" aria-label="Ход проверки" aria-valuemin="0" aria-valuemax="100"><span class="bar-fill"></span><span class="bar-text"></span></div>
+    <p class="selftest-current" id="selftest-current" role="status"></p>
+    <ul class="setup-list inset selftest-results" id="selftest-results"></ul>
+    <p class="selftest-summary" id="selftest-summary" role="status"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="selftest-stop" hidden><span>Остановить</span></button>
+      <button type="button" class="dialog-button" id="selftest-open" hidden><span>Открыть отчёт</span></button>
+      <button type="button" class="dialog-button" id="selftest-again" hidden><span>Повторить</span></button>
+      <button type="submit" class="dialog-button" id="selftest-close"><span>Закрыть</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="setup-dialog" class="wow-dialog" aria-labelledby="setup-title">
+    <h2 id="setup-title" class="dialog-title"><span>Подготовка компонентов</span></h2>
+    <p class="dialog-lead" id="setup-lead">Little Alexey скачивает программы для загрузки видео с официальных страниц выпусков и проверяет их контрольные суммы.</p>
+    <ul class="setup-list inset" id="setup-list"></ul>
+    <p class="input-error" id="setup-error" role="status" hidden></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="button" class="dialog-button" id="setup-retry" hidden><span>Повторить</span></button>
+      <button type="submit" class="dialog-button" id="setup-close"><span>Скрыть</span></button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <p class="visually-hidden" id="announcements" role="status"></p>
+</body>
+</html>

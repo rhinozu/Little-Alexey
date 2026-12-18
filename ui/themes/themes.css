@@ -1,0 +1,100 @@
+/* Visual themes. Every theme sets the same variables; layout lives in style.css.
+   URL values are relative to ui/style.css, where the variables are used.
+   0.7.0: wow-v2 (shown as «Classic») is the only and default theme. [data-theme-scope] gives a theme's
+   variables to its preview card in the theme menu.
+   wow-v2: Its 110 images were made with Little Alexey Theme
+   Builder 0.2.2 (kit wow-v2_final_20261216, see reports/0.7.0) and replace the Classic/Retail game
+   textures of 0.5.0–0.6.1 at the same paths. Classic is kept only in backups/. */
+
+:root[data-theme="wow-v2"], [data-theme-scope="wow-v2"] {
+  /* Textures */
+  --tex-rock: url(assets/ui/backgrounds/rock.png);
+  --tex-streaks: url(assets/ui/backgrounds/top-streaks.png);
+  --tex-marble: url(assets/ui/backgrounds/marble.png);
+  --tex-dialog: url(assets/ui/backgrounds/dialog.png);
+  --frame-panel: url(assets/ui/frames/panel-frame.png);
+  --frame-inset: url(assets/ui/frames/inset-frame.png);
+  --frame-dialog: url(assets/ui/frames/dialog-frame.png);
+  --frame-dialog-header: url(assets/ui/frames/dialog-header.png);
+  --frame-tooltip: url(assets/ui/frames/tooltip-frame.png);
+  --frame-textbox: url(assets/ui/frames/textbox-frame.png);
+  --frame-talkinghead: url(assets/ui/frames/talkinghead-bg.png);
+  --frame-portrait: url(assets/ui/frames/portrait-frame.png);
+  --frame-toast: url(assets/ui/frames/toast.png);
+
+  --tooltip-bg: rgb(23 23 48 / .9);
+  --page-dim: rgb(0 0 0 / .55);
+
+  /* Text */
+  --gold: #ffd100;
+  --white: #ffffff;
+  --text: #f1ede4;
+  --text-soft: #d6cfbf;
+  --text-muted: #a8a194;
+  --text-faint: #7f7f7f;
+  --disabled: #808080;
+  --green: #19ff19;
+  --orange: #ff8000;
+  --red: #ff6e6e;            /* errors: at least 4.5:1 on the rock texture (reports/0.7.0) */
+  --blue: #3fa0ff;
+  --focus: #ffd100;
+}
+
+/* ---------- Previews in the menu «Тема и анимации» (0.7.x) ----------
+   This file is loaded with every theme, so the previews look the same whichever theme is active.
+   URLs here are relative to this file. The selectors start with .menu to win over the generic
+   .theme-preview rules of the active theme's stylesheet. */
+.menu .theme-preview[data-preview] {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 66px;
+  height: 42px;
+  border: 0;
+  border-image: none;
+  filter: none;
+  image-rendering: auto;
+}
+.menu .theme-slot .theme-preview[data-preview] { width: 58px; height: 30px; }
+.menu .theme-preview[data-preview] > span { position: absolute; display: block; border: 0; border-image: none; background: none; }
+
+/* Classic: rock, streaks, the talking-head plate and a button, from Classic's own textures. */
+.menu .theme-preview[data-preview="wow-v2"] {
+  border-style: solid;
+  border-width: 3px;
+  border-image: url(../assets/ui/frames/inset-frame.png) 6 / 3px / 0 stretch;
+  background: url(../assets/ui/backgrounds/top-streaks.png) 0 0 / 128px 22px repeat-x, url(../assets/ui/backgrounds/rock.png) 0 0 / 192px 192px repeat, #0b0a09;
+}
+.menu .theme-preview[data-preview="wow-v2"] > span:first-child {
+  left: 3px; right: 3px; top: 4px; height: 13px;
+  border-style: solid;
+  border-width: 5px;
+  border-image: url(../assets/ui/frames/talkinghead-bg.png) 24 fill / 5px stretch;
+}
+.menu .theme-preview[data-preview="wow-v2"] > span:last-child {
+  right: 4px; bottom: 4px; width: 26px; height: 9px;
+  background: url(../assets/ui/controls/button-up.png) center / 100% 100% no-repeat;
+}
+
+/* Survival: a black window with a grey header band and a segmented green indicator. No images. */
+.menu .theme-preview[data-preview="survival"] {
+  background: #000;
+  border: 1px solid #5a5a5a;
+}
+.menu .theme-preview[data-preview="survival"] > span:first-child {
+  left: 0; right: 0; top: 0; height: 9px;
+  background: linear-gradient(#3d3d3d, #2e2e2e);
+  border-bottom: 1px solid #111;
+}
+.menu .theme-preview[data-preview="survival"] > span:last-child {
+  left: 5px; right: 5px; bottom: 6px; height: 7px;
+  border: 1px solid #2d2d2d;
+  background: repeating-linear-gradient(90deg, #1cf01c 0 4px, transparent 4px 6px) 1px 1px / 60% calc(100% - 2px) no-repeat,
+              repeating-linear-gradient(90deg, #0b260b 0 4px, transparent 4px 6px) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat;
+}
+
+/* A future theme: an empty neutral frame. */
+.menu .theme-preview[data-preview="placeholder"] {
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / .05) 0 4px, transparent 4px 8px), #121212;
+  border: 1px dashed rgb(255 255 255 / .18);
+}

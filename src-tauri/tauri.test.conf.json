@@ -1,0 +1,29 @@
+{
+  "productName": "Little Alexey TEST",
+  "mainBinaryName": "little-alexey-test",
+  "version": "0.9.0",
+  "identifier": "com.rhinozu.littlealexey.test",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Little Alexey TEST",
+        "width": 1080,
+        "height": 730,
+        "minWidth": 960,
+        "minHeight": 650,
+        "maximizable": true,
+        "visible": false,
+        "decorations": false,
+        "shadow": true
+      }
+    ]
+  },
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/install-test.nsh"
+      }
+    }
+  }
+}

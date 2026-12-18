@@ -1,0 +1,14 @@
+# Isolated check of the app updater (tauri-plugin-updater, the same version as the app) against a
+# local test source: no GitHub, no real key, no installation. Run: tests/updater/run.sh
+[package]
+name = "little-alexey-updater-check"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+tauri = { version = "=2.13.1", default-features = false, features = ["test"] }
+tauri-plugin-updater = "=2.14.1"
+serde_json = "1"
